@@ -43,7 +43,7 @@ export function GalleryCarousel3D({
             type="button"
             onClick={(e) => onEnterGallery(e)}
             style={{ transform: tilt }}
-            className="pointer-events-auto hidden md:flex w-[142px] lg:w-[164px] flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-900/55 p-1.5 opacity-60 backdrop-blur-md transition duration-300 hover:opacity-100 hover:border-cyan-300/60 hover:scale-105"
+            className="pointer-events-auto hidden md:flex w-[142px] lg:w-[164px] flex-col overflow-hidden rounded-2xl border border-white/15 bg-slate-900/80 p-1.5 opacity-75 transition duration-300 hover:opacity-100 hover:border-cyan-300/60 hover:scale-105"
           >
             <div className="mb-1.5 flex items-center gap-1 px-1">
               <span className="h-1.5 w-1.5 rounded-full bg-white/70" />
@@ -132,7 +132,7 @@ export function GalleryCarousel3D({
                   }
                 }}
                 style={{ zIndex: 20 - absOffset }}
-                className={`pointer-events-auto absolute flex w-[210px] sm:w-[255px] cursor-pointer flex-col overflow-hidden rounded-2xl border p-2.5 backdrop-blur-xl transition-shadow ${
+                className={`pointer-events-auto absolute flex w-[210px] sm:w-[255px] cursor-pointer flex-col overflow-hidden rounded-2xl border p-2.5 backdrop-blur-sm transition-shadow ${
                   isCenter
                     ? 'border-cyan-300/75 bg-slate-900/80 shadow-[0_24px_60px_rgba(0,0,0,0.85),0_0_32px_rgba(56,232,255,0.3)]'
                     : 'border-white/20 bg-slate-900/60 shadow-[0_18px_40px_rgba(0,0,0,0.6)] hover:border-cyan-300/45'

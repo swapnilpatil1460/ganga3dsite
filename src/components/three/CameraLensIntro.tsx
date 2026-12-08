@@ -238,24 +238,23 @@ export function CameraLensIntro({ active, onComplete, reducedMotion }: CameraLen
         ))}
       </group>
 
-      {/* Iridescent Coated Front Glass Element (apex oriented along +Z, crystal-clear optical view) */}
+      {/* Iridescent Coated Front Glass Element (no extra transmission render pass) */}
       <mesh position={[0, 0, -0.45]} rotation={[Math.PI / 2, 0, 0]}>
-        <sphereGeometry args={[1.18, 64, 32, 0, Math.PI * 2, 0, 0.88]} />
+        <sphereGeometry args={[1.18, 44, 24, 0, Math.PI * 2, 0, 0.88]} />
         <meshPhysicalMaterial
-          color="#e2f2ff"
-          roughness={0.02}
-          metalness={0.02}
-          transmission={0.94}
-          thickness={0.4}
+          color="#c8e8ff"
+          roughness={0.025}
+          metalness={0.06}
           ior={1.54}
           iridescence={1}
           iridescenceIOR={1.38}
           iridescenceThicknessRange={[200, 520]}
           clearcoat={1}
           clearcoatRoughness={0.02}
-          envMapIntensity={1.6}
+          envMapIntensity={1.75}
           transparent
-          opacity={0.34}
+          opacity={0.3}
+          depthWrite={false}
         />
       </mesh>
 

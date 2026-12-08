@@ -6,6 +6,7 @@ import { LightingPreset } from '../../types/studio';
 interface StudioEnvironmentRigProps {
   preset: LightingPreset;
   intensity: number;
+  shadowKey?: string;
   showCyclorama?: boolean;
 }
 
@@ -80,6 +81,7 @@ function createCycloramaGeometry(): THREE.BufferGeometry {
 export function StudioEnvironmentRig({
   preset,
   intensity,
+  shadowKey = 'home',
   showCyclorama = true,
 }: StudioEnvironmentRigProps) {
   const cycloramaGeo = useMemo(() => createCycloramaGeometry(), []);
@@ -170,21 +172,21 @@ export function StudioEnvironmentRig({
         args={[preset.keyColor, preset.floorColor, preset.ambientIntensity * 1.15 * intensity]}
       />
 
-      {/* Primary Soft Overhead Studio Key Light */}
+      {/* Primary Soft Overhead Studio Key Light (1024x1024 for fast shadow updates) */}
       <directionalLight
         position={[3.8, 6.8, 4.5]}
         intensity={1.45 * lightScale * intensity}
         color={preset.keyColor}
         castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
         shadow-camera-near={0.5}
         shadow-camera-far={22}
         shadow-camera-left={-5.5}
         shadow-camera-right={5.5}
         shadow-camera-top={5.5}
         shadow-camera-bottom={-5.5}
-        shadow-bias={-0.0002}
+        shadow-bias={-0.00025}
         shadow-normalBias={0.024}
         shadow-radius={4}
       />
@@ -232,14 +234,17 @@ export function StudioEnvironmentRig({
         </mesh>
       )}
 
-      {/* Grounded Soft GI Contact Shadows */}
+      {/* Baked Soft GI Contact Shadows (re-bakes only when view or preset changes) */}
       <ContactShadows
+        key={`${shadowKey}-${preset.id}`}
+        frames={1}
+        smooth={false}
         position={[0, -1.9, -0.25]}
-        opacity={preset.isLightBackdrop ? 0.45 : 0.7}
+        opacity={preset.isLightBackdrop ? 0.42 : 0.65}
         scale={11.5}
-        blur={2.4}
+        blur={2.2}
         far={4.2}
-        resolution={512}
+        resolution={256}
         color={preset.isLightBackdrop ? '#1e293b' : '#02050c'}
       />
     </>

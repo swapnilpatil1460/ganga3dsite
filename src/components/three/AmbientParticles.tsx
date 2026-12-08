@@ -268,16 +268,16 @@ export function AmbientParticles({
               />
             ) : (
               <meshPhysicalMaterial
-                color="#d8f0ff"
-                roughness={0.14}
-                metalness={0.05}
-                transmission={0.78}
-                thickness={0.45}
+                color="#b8e4ff"
+                roughness={0.1}
+                metalness={0.12}
                 ior={1.52}
+                iridescence={0.65}
                 clearcoat={1}
-                envMapIntensity={1.85}
+                clearcoatRoughness={0.04}
+                envMapIntensity={1.9}
                 transparent
-                opacity={0.82}
+                opacity={0.62}
               />
             );
 
@@ -287,7 +287,7 @@ export function AmbientParticles({
                 key={idx}
                 args={[1, 1, 1]}
                 radius={0.18}
-                smoothness={6}
+                smoothness={3}
                 position={item.position}
                 scale={item.scale}
               >
@@ -299,7 +299,7 @@ export function AmbientParticles({
           if (item.kind === 'torus') {
             return (
               <mesh key={idx} position={item.position} scale={item.scale}>
-                <torusGeometry args={[0.7, 0.24, 24, 48]} />
+                <torusGeometry args={[0.7, 0.24, 16, 32]} />
                 {mat}
               </mesh>
             );
@@ -307,7 +307,7 @@ export function AmbientParticles({
 
           return (
             <mesh key={idx} position={item.position} scale={item.scale}>
-              <sphereGeometry args={[0.72, 36, 36]} />
+              <sphereGeometry args={[0.72, 24, 24]} />
               {mat}
             </mesh>
           );

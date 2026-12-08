@@ -21,7 +21,7 @@ export function ServicesOverlay({ onBookPackage }: ServicesOverlayProps) {
         {SERVICE_PACKAGES.map((pkg) => (
           <div
             key={pkg.id}
-            className={`relative flex flex-col justify-between rounded-2xl border p-4 backdrop-blur-xl transition duration-300 hover:-translate-y-0.5 ${
+            className={`relative flex flex-col justify-between rounded-2xl border p-4 backdrop-blur-sm transition duration-300 hover:-translate-y-0.5 ${
               pkg.featured
                 ? 'border-cyan-300/70 bg-gradient-to-b from-cyan-950/60 to-slate-950/85 shadow-[0_0_30px_rgba(56,232,255,0.2)]'
                 : 'border-white/15 bg-slate-900/65 hover:border-cyan-300/45'

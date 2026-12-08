@@ -201,10 +201,12 @@ export const StudioCanvas = forwardRef<StudioCanvasHandle, StudioCanvasProps>(fu
     );
   }
 
+  const isUltra = renderQuality === 'octane-ultra';
+
   return (
     <div className="fixed inset-0 z-0">
       <Canvas
-        dpr={renderQuality === 'octane-ultra' ? [1.5, 2] : [1, 1.5]}
+        dpr={isUltra ? [1, 1.75] : [1, 1.25]}
         shadows="soft"
         camera={{ position: [0, 0.16, 5.45], fov: 40, near: 0.1, far: 50 }}
         gl={{
@@ -214,7 +216,12 @@ export const StudioCanvas = forwardRef<StudioCanvasHandle, StudioCanvasProps>(fu
           preserveDrawingBuffer: true,
         }}
       >
-        <StudioEnvironmentRig preset={preset} intensity={intensity} showCyclorama />
+        <StudioEnvironmentRig
+          preset={preset}
+          intensity={intensity}
+          shadowKey={view}
+          showCyclorama
+        />
 
         <Suspense fallback={null}>
           <RenderExportBridge composerRef={composerRef} bridgeRef={bridgeRef} />
@@ -260,25 +267,27 @@ export const StudioCanvas = forwardRef<StudioCanvasHandle, StudioCanvasProps>(fu
             reducedMotion={reducedMotion}
           />
 
-          <EffectComposer
-            ref={composerRef}
-            depthBuffer
-            multisampling={renderQuality === 'octane-ultra' ? 4 : 0}
-          >
-            <N8AO
-              halfRes={renderQuality !== 'octane-ultra'}
-              aoRadius={0.58}
-              intensity={1.75}
-              distanceFalloff={0.85}
-              quality={renderQuality === 'octane-ultra' ? 'high' : 'medium'}
-              color={preset.isLightBackdrop ? '#1e293b' : '#02050d'}
-            />
+          <EffectComposer ref={composerRef} depthBuffer multisampling={0}>
+            {isUltra ? (
+              <N8AO
+                halfRes
+                aoRadius={0.58}
+                intensity={1.75}
+                distanceFalloff={0.85}
+                quality="medium"
+                aoSamples={8}
+                denoiseSamples={4}
+                color={preset.isLightBackdrop ? '#1e293b' : '#02050d'}
+              />
+            ) : (
+              <></>
+            )}
             {dofEnabled && !introActive ? (
               <DepthOfField
                 target={dofTarget}
                 focusRange={3.4}
                 bokehScale={1.85}
-                resolutionScale={renderQuality === 'octane-ultra' ? 1.0 : 0.65}
+                resolutionScale={isUltra ? 0.7 : 0.5}
               />
             ) : (
               <></>
@@ -289,11 +298,15 @@ export const StudioCanvas = forwardRef<StudioCanvasHandle, StudioCanvasProps>(fu
               radius={0.62}
               intensity={preset.bloomIntensity * intensity}
             />
-            <ChromaticAberration
-              offset={chromaOffset}
-              radialModulation
-              modulationOffset={0.28}
-            />
+            {isUltra ? (
+              <ChromaticAberration
+                offset={chromaOffset}
+                radialModulation
+                modulationOffset={0.28}
+              />
+            ) : (
+              <></>
+            )}
             <Vignette offset={0.28} darkness={preset.isLightBackdrop ? 0.22 : 0.4} />
             <ToneMapping mode={ToneMappingMode.AGX} />
           </EffectComposer>

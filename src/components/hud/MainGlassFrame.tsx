@@ -60,7 +60,7 @@ export function MainGlassFrame({
       }`}
     >
       {/* Stepped Top-Right 3D Ganga Photo Studio Badge Notch */}
-      <div className="pointer-events-auto absolute -top-4 right-3 z-30 flex items-center gap-2.5 rounded-2xl border border-cyan-200/25 bg-slate-900/80 px-3 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.65),0_0_20px_rgba(56,232,255,0.14)] backdrop-blur-xl sm:right-6">
+      <div className="pointer-events-auto absolute -top-4 right-3 z-30 flex items-center gap-2.5 rounded-2xl border border-cyan-200/25 bg-slate-900/90 px-3 py-2 shadow-[0_12px_32px_rgba(0,0,0,0.65),0_0_20px_rgba(56,232,255,0.14)] backdrop-blur-sm sm:right-6">
         <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-fuchsia-500 font-display text-xs font-bold text-white shadow-[0_0_16px_rgba(56,232,255,0.45)]">
           3D
         </div>
@@ -130,7 +130,7 @@ export function MainGlassFrame({
                 />
                 {/* Center floating prompt placed cleanly beneath the hero camera */}
                 <div className="pointer-events-none mt-auto mb-0.5 flex flex-col items-center text-center">
-                  <span className="rounded-full border border-cyan-300/25 bg-slate-950/65 px-3 py-1 text-[10px] font-medium tracking-[0.18em] text-cyan-200/90 backdrop-blur-md uppercase">
+                  <span className="rounded-full border border-cyan-300/25 bg-slate-950/85 px-3 py-1 text-[10px] font-medium tracking-[0.18em] text-cyan-200/90 uppercase">
                     Interactive 3D Stage • Move Pointer to Tilt
                   </span>
                 </div>
@@ -151,14 +151,14 @@ export function MainGlassFrame({
 
             {activeView === 'tour' && (
               <div className="pointer-events-none relative flex h-full w-full flex-col justify-between">
-                <div className="pointer-events-auto self-start rounded-full border border-cyan-300/35 bg-slate-950/70 px-3.5 py-1.5 text-[11px] font-medium tracking-wider text-cyan-100 backdrop-blur-md">
+                <div className="pointer-events-auto self-start rounded-full border border-cyan-300/35 bg-slate-950/85 px-3.5 py-1.5 text-[11px] font-medium tracking-wider text-cyan-100 backdrop-blur-sm">
                   <Sparkles className="mr-1.5 inline h-3.5 w-3.5 text-cyan-300" />
                   Drag to orbit 3D studio • Click glowing nodes to inspect gear
                 </div>
 
                 {/* Selected 3D Hotspot Info Card */}
                 {selectedHotspot && (
-                  <div className="pointer-events-auto max-w-sm self-start rounded-2xl border border-cyan-300/45 bg-slate-950/85 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_24px_rgba(56,232,255,0.2)] backdrop-blur-xl">
+                  <div className="pointer-events-auto max-w-sm self-start rounded-2xl border border-cyan-300/45 bg-slate-950/92 p-4 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_24px_rgba(56,232,255,0.2)] backdrop-blur-sm">
                     <div className="flex items-start justify-between gap-2">
                       <div>
                         <div className="text-[10px] font-semibold uppercase tracking-[0.16em] text-cyan-300">

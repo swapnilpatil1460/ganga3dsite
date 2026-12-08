@@ -25,8 +25,8 @@ export function App() {
   const [activeView, setActiveView] = useState<StudioView>('home');
   const [presetId, setPresetId] = useState<LightingPresetId>('cyber-studio');
   const [exposureSlider, setExposureSlider] = useState(780);
-  const [dofEnabled, setDofEnabled] = useState(true);
-  const [renderQuality, setRenderQuality] = useState<RenderQualityMode>('octane-ultra');
+  const [dofEnabled, setDofEnabled] = useState(false);
+  const [renderQuality, setRenderQuality] = useState<RenderQualityMode>('interactive');
   const [cleanRenderMode, setCleanRenderMode] = useState(false);
   const [exportStatus, setExportStatus] = useState<string | null>(null);
   const [soundEnabled, setSoundEnabled] = useState(false);

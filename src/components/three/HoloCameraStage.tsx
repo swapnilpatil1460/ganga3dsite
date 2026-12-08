@@ -78,20 +78,27 @@ export function HoloCameraStage({
     const curve1 = new THREE.CatmullRomCurve3(pts1, true);
     const curve2 = new THREE.CatmullRomCurve3(pts2, true);
     return {
-      primaryTubeGeo: new THREE.TubeGeometry(curve1, 128, 0.011, 12, true),
-      secondaryTubeGeo: new THREE.TubeGeometry(curve2, 128, 0.008, 12, true),
+      primaryTubeGeo: new THREE.TubeGeometry(curve1, 72, 0.011, 8, true),
+      secondaryTubeGeo: new THREE.TubeGeometry(curve2, 72, 0.008, 8, true),
     };
   }, []);
 
-  // Refined subtle orbital bokeh motes along the spline
+  // Precomputed orbital bokeh motes rotated on GPU without per-frame CPU buffer uploads
   const ribbon = useMemo(() => {
-    const count = 72;
+    const count = 64;
     const positions = new Float32Array(count * 3);
     const colors = new Float32Array(count * 3);
     const cCyan = new THREE.Color(rimColor);
     const cMagenta = new THREE.Color(accentColor);
 
     for (let i = 0; i < count; i++) {
+      const u = i / count;
+      const phase = u * Math.PI * 2;
+      const r = 1.48 + Math.sin(u * Math.PI * 4) * 0.14;
+      positions[i * 3] = Math.cos(phase) * r;
+      positions[i * 3 + 1] = Math.sin(u * Math.PI * 4) * 0.24 - 0.04;
+      positions[i * 3 + 2] = Math.sin(phase) * r * 0.72;
+
       const c = i % 3 === 0 ? cMagenta : cCyan;
       colors[i * 3] = c.r;
       colors[i * 3 + 1] = c.g;
@@ -114,18 +121,9 @@ export function HoloCameraStage({
       orbitGroupRef.current.rotation.z = Math.sin(t * 0.3) * 0.06;
     }
 
-    if (ribbonRef.current) {
-      const attr = ribbonRef.current.geometry.attributes.position as THREE.BufferAttribute;
-      for (let i = 0; i < ribbon.count; i++) {
-        const u = i / ribbon.count;
-        const phase = u * Math.PI * 2 + t * 0.45;
-        const r = 1.48 + Math.sin(u * Math.PI * 4 + t * 0.9) * 0.14;
-        const x = Math.cos(phase) * r;
-        const y = Math.sin(u * Math.PI * 4 - t * 0.8) * 0.26 - 0.04;
-        const z = Math.sin(phase) * r * 0.72;
-        attr.setXYZ(i, x, y, z);
-      }
-      attr.needsUpdate = true;
+    if (ribbonRef.current && !reducedMotion) {
+      ribbonRef.current.rotation.y = t * 0.35;
+      ribbonRef.current.rotation.z = Math.cos(t * 0.28) * 0.05;
     }
   });
 
@@ -142,7 +140,7 @@ export function HoloCameraStage({
       >
         <group ref={cameraGroupRef} scale={0.96}>
           {/* Main Camera Chassis — Smooth Tactile Matte Elastomer / Leatherette */}
-          <RoundedBox args={[1.66, 1.06, 0.66]} radius={0.11} smoothness={8} castShadow receiveShadow>
+          <RoundedBox args={[1.66, 1.06, 0.66]} radius={0.11} smoothness={4} castShadow receiveShadow>
             <meshPhysicalMaterial
               color="#19202b"
               map={gripTex.map}
@@ -435,24 +433,23 @@ export function HoloCameraStage({
               })}
             </group>
 
-            {/* Multi-Coated Iridescent Curved Front Optical Element */}
+            {/* Multi-Coated Iridescent Curved Front Optical Element (no transmission double-pass) */}
             <mesh position={[0, -0.17, 0]}>
-              <sphereGeometry args={[0.72, 64, 32, 0, Math.PI * 2, 0, 0.69]} />
+              <sphereGeometry args={[0.72, 44, 24, 0, Math.PI * 2, 0, 0.69]} />
               <meshPhysicalMaterial
-                color="#dceeff"
-                roughness={0.025}
-                metalness={0.02}
-                transmission={0.92}
-                thickness={0.45}
+                color="#b8dfff"
+                roughness={0.03}
+                metalness={0.08}
                 ior={1.54}
                 iridescence={1}
                 iridescenceIOR={1.38}
                 iridescenceThicknessRange={[200, 520]}
                 clearcoat={1}
                 clearcoatRoughness={0.02}
-                envMapIntensity={1.9}
+                envMapIntensity={2.1}
                 transparent
-                opacity={0.46}
+                opacity={0.36}
+                depthWrite={false}
               />
             </mesh>
           </group>

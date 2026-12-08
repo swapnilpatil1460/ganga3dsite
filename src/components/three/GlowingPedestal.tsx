@@ -77,7 +77,7 @@ export function GlowingPedestal({
     <group position={[0, -1.65, -0.25]}>
       {/* Sleek Circular Sculpted Obsidian Turntable Stage Disc */}
       <mesh position={[0, -0.255, 0]} receiveShadow>
-        <cylinderGeometry args={[2.08, 2.16, 0.045, 96]} />
+        <cylinderGeometry args={[2.08, 2.16, 0.045, 48]} />
         <meshPhysicalMaterial
           color="#111722"
           roughness={0.55}
@@ -88,7 +88,7 @@ export function GlowingPedestal({
 
       {/* Glossy Satin-Lacquer Turntable Top Surface */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.226, 0]} receiveShadow>
-        <circleGeometry args={[2.02, 96]} />
+        <circleGeometry args={[2.02, 48]} />
         <meshPhysicalMaterial
           color={floorColor}
           roughness={0.14}
@@ -102,7 +102,7 @@ export function GlowingPedestal({
 
       {/* Brushed Titanium Turntable Trim Ring (outside reflector radius) */}
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.232, 0]}>
-        <torusGeometry args={[2.09, 0.011, 16, 96]} />
+        <torusGeometry args={[2.09, 0.011, 12, 48]} />
         <meshStandardMaterial
           color="#3b475c"
           metalness={0.88}
@@ -114,7 +114,7 @@ export function GlowingPedestal({
       <RoundedBox
         args={[2.76, 0.3, 1.96]}
         radius={0.14}
-        smoothness={8}
+        smoothness={4}
         position={[0, -0.075, 0]}
         castShadow
         receiveShadow
